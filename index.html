@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#C8102E">
+<meta name="description" content="FK Hlubočky — docházka na zápasy, sezóna 2026/2027.">
 <title>FK Hlubočky — Docházka na zápasy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -322,38 +324,94 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{ transition:none !important; }
   }
+
+  /* ===== Přístupnost a použitelnost (bez změny obsahu a dat) ===== */
+  :focus-visible{ outline:3px solid var(--red); outline-offset:2px; }
+  .skip-link{ position:absolute; left:-9999px; top:0; background:var(--ink); color:#fff; padding:12px 18px; z-index:50; border-radius:0 0 12px 0; font-weight:600; }
+  .skip-link:focus{ left:0; }
+  .banner-inner{ display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+  .theme-btn{ flex-shrink:0; min-width:44px; min-height:44px; border:2px solid rgba(255,255,255,.65); background:rgba(255,255,255,.12); color:#fff; border-radius:12px; font-size:19px; cursor:pointer; }
+  .theme-btn:hover{ background:rgba(255,255,255,.24); }
+  .theme-btn:focus-visible{ outline-color:#fff; }
+  #refresh-btn{ width:44px !important; height:44px !important; }
+  #refresh-btn[disabled]{ opacity:.55; cursor:wait; }
+  .add-player-btn{ min-height:44px; }
+  .add-player-form input,.my-note-row input{ min-height:44px; }
+  .my-note-row input::placeholder,.own-note-input::placeholder{ color:#6B6565; }
+  .toolbar{ max-width:720px; margin:18px auto 0; padding:0 20px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .search-wrap{ flex:1 1 240px; }
+  .search-wrap input{ width:100%; min-height:46px; font-family:'Work Sans',sans-serif; font-size:16px; padding:10px 14px; border-radius:12px; border:1.5px solid var(--line); background:var(--white); color:var(--ink); }
+  .search-wrap input:focus{ outline:none; border-color:var(--red); box-shadow:0 0 0 3px rgba(200,16,46,.16); }
+  .copy-btn{ min-height:46px; padding:10px 18px; border-radius:12px; border:1.5px solid var(--line); background:var(--white); color:var(--ink); font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:13px; font-weight:600; letter-spacing:.03em; cursor:pointer; }
+  .copy-btn:hover{ border-color:var(--red); color:var(--red); }
+  .empty-state{ text-align:center; padding:36px 20px; color:var(--grey); background:var(--paper); border:1.5px dashed var(--line); border-radius:16px; }
+  .card-top,.roster-toggle{ min-height:48px; }
+  .roster-toggle{ width:100%; background:none; border-left:none; border-right:none; border-bottom:none; text-align:left; font-family:'Oswald',sans-serif; }
+  .card.next-match{ border-color:var(--red); box-shadow:0 0 0 2px rgba(200,16,46,.25), 0 12px 32px rgba(26,26,26,.09); }
+  .attendance-bar{ height:6px; border-radius:3px; background:var(--line); margin:0 16px 14px; overflow:hidden; }
+  .attendance-bar i{ display:block; height:100%; background:linear-gradient(90deg,var(--red),var(--red-dark)); border-radius:3px; }
+  .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  html[data-theme="dark"]{ --line:#3A3234; --paper:#211C1E; --grey:#B8AFAF; --ink:#F2ECEC; --red-tint:#3D1620; }
+  html[data-theme="dark"] body{ background:linear-gradient(180deg,#171315 0%,#100D0F 100%); }
+  html[data-theme="dark"] .who-card,html[data-theme="dark"] .add-player-form,html[data-theme="dark"] .card{ background:#1E1A1C; }
+  html[data-theme="dark"] select#whoami,html[data-theme="dark"] .add-player-form input,html[data-theme="dark"] .my-note-row input,html[data-theme="dark"] .own-note-input,html[data-theme="dark"] .search-wrap input,html[data-theme="dark"] .copy-btn{ background:#262022; color:var(--ink); }
+  html[data-theme="dark"] .status-btn{ background:#262022; color:var(--ink); }
+  html[data-theme="dark"] .status-btn.active{ background:var(--red); color:#fff; }
+  html[data-theme="dark"] .status-btn.no.active{ background:#F2ECEC; color:#171315; }
+  html[data-theme="dark"] .add-player-btn{ background:transparent; color:#FF8FA3; }
+  html[data-theme="dark"] #refresh-btn{ background:#262022 !important; color:var(--ink); }
+  html[data-theme="dark"] .status-pill.none{ background:#262022; }
+  html[data-theme="dark"] .status-pill.no{ background:#F2ECEC; color:#171315; }
+  html[data-theme="dark"] .teams .us,html[data-theme="dark"] .counts b[style]{ color:#FF8FA3 !important; }
+  html[data-theme="dark"] .player-name.me{ color:#FF8FA3; }
+  html[data-theme="dark"] .badge{ color:#FF8FA3; }
+  html[data-theme="dark"] .player-name .num{ background:#F2ECEC; color:#171315; }
+  @media (max-width:560px){ .toolbar{ padding-left:14px; padding-right:14px; } .copy-btn{ flex:1 1 auto; } }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#matches">Přeskočit na zápasy</a>
 
 <header class="banner">
   <div class="banner-inner">
-    <h1 class="display">FK Hlubočky</h1>
-    <div class="banner-sub">Docházka na zápasy — sezóna 2026/2027</div>
+    <div>
+      <h1 class="display">FK Hlubočky</h1>
+      <div class="banner-sub">Docházka na zápasy — sezóna 2026/2027</div>
+    </div>
+    <button type="button" id="theme-btn" class="theme-btn" aria-label="Tmavý režim" aria-pressed="false">☾</button>
   </div>
 </header>
 
 <div class="who-bar">
   <div class="who-card">
-    <span class="who-label">Jsem</span>
+    <label class="who-label" for="whoami">Jsem</label>
     <select id="whoami"></select>
-    <button id="refresh-btn" title="Obnovit data" style="border:2px solid var(--line); background:var(--white); border-radius:8px; width:42px; height:42px; font-size:18px; cursor:pointer; flex-shrink:0;">⟳</button>
+    <button type="button" id="refresh-btn" title="Obnovit data" aria-label="Obnovit data" style="border:2px solid var(--line); background:var(--white); border-radius:8px; width:42px; height:42px; font-size:18px; cursor:pointer; flex-shrink:0;">⟳</button>
   </div>
   <div class="add-player-row">
-    <button id="add-player-btn" class="add-player-btn">+ Přidat hráče</button>
+    <button type="button" id="add-player-btn" class="add-player-btn" aria-expanded="false" aria-controls="add-player-form">+ Přidat hráče</button>
   </div>
   <div id="add-player-form" class="add-player-form" style="display:none;">
-    <input type="text" id="new-player-name" placeholder="Jméno a příjmení">
-    <input type="number" id="new-player-num" placeholder="Číslo dresu (nepovinné)">
+    <input type="text" id="new-player-name" placeholder="Jméno a příjmení" aria-label="Jméno a příjmení" autocomplete="off">
+    <input type="number" id="new-player-num" placeholder="Číslo dresu (nepovinné)" aria-label="Číslo dresu (nepovinné)" min="0" inputmode="numeric">
     <div class="add-player-form-actions">
-      <button id="new-player-save" class="status-btn active">Přidat</button>
-      <button id="new-player-cancel" class="status-btn">Zrušit</button>
+      <button type="button" id="new-player-save" class="status-btn active">Přidat</button>
+      <button type="button" id="new-player-cancel" class="status-btn">Zrušit</button>
     </div>
   </div>
-  <div class="storage-note" id="sync-status">Načítám…</div>
+  <div class="storage-note" id="sync-status" role="status" aria-live="polite">Načítám…</div>
 </div>
 
-<main id="matches"></main>
+<div class="toolbar">
+  <div class="search-wrap">
+    <label class="sr-only" for="match-search">Hledat zápas</label>
+    <input type="search" id="match-search" placeholder="Hledat zápas (soupeř, datum)…" autocomplete="off">
+  </div>
+  <button type="button" id="copy-link-btn" class="copy-btn">Kopírovat odkaz</button>
+</div>
+
+<main id="matches" tabindex="-1"></main>
+<div class="toolbar"><div class="empty-state" id="search-empty" style="display:none; flex:1;">Žádný zápas neodpovídá hledání.</div></div>
 
 <div class="foot">Vyber si svoje jméno nahoře a u každého zápasu klikni, zda dorazíš.</div>
 
@@ -450,11 +508,18 @@ const newPlayerNumInput = document.getElementById('new-player-num');
 addPlayerBtn.addEventListener('click', ()=>{
   const isOpen = addPlayerForm.style.display !== 'none';
   addPlayerForm.style.display = isOpen ? 'none' : 'flex';
+  addPlayerBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
   if(!isOpen) newPlayerNameInput.focus();
+});
+[newPlayerNameInput, newPlayerNumInput].forEach(inp=>{
+  inp.addEventListener('keydown', (e)=>{
+    if(e.key==='Enter'){ e.preventDefault(); document.getElementById('new-player-save').click(); }
+  });
 });
 
 document.getElementById('new-player-cancel').addEventListener('click', ()=>{
   addPlayerForm.style.display = 'none';
+  addPlayerBtn.setAttribute('aria-expanded','false');
   newPlayerNameInput.value = '';
   newPlayerNumInput.value = '';
 });
@@ -580,12 +645,12 @@ function renderMatchCard(match){
     <div class="my-status-bar">
       <span class="my-status-label">Tvoje účast</span>
       <div class="status-group">
-        <button class="status-btn yes ${myData.status==='yes' ? 'active':''}" data-status="yes">Přijdu</button>
-        <button class="status-btn no ${myData.status==='no' ? 'active':''}" data-status="no">Nepůjdu</button>
+        <button type="button" class="status-btn yes ${myData.status==='yes' ? 'active':''}" data-status="yes" aria-pressed="${myData.status==='yes'}">Přijdu</button>
+        <button type="button" class="status-btn no ${myData.status==='no' ? 'active':''}" data-status="no" aria-pressed="${myData.status==='no'}">Nepůjdu</button>
       </div>
     </div>
     <div class="my-note-row">
-      <input type="text" class="my-note-input" maxlength="60" placeholder="Krátká poznámka (např. přijdu později)…" value="${(myData.note||'').replace(/"/g,'&quot;')}">
+      <input type="text" class="my-note-input" maxlength="60" aria-label="Krátká poznámka" placeholder="Krátká poznámka (např. přijdu později)…" value="${escapeHTML(myData.note||'').replace(/"/g,'&quot;')}">
     </div>
   ` : `
     <div class="my-status-bar my-status-prompt">Vyber si nahoře svoje jméno a označíš tady rovnou svoji účast.</div>
@@ -611,10 +676,11 @@ function renderMatchCard(match){
       </div>
     </div>
     ${myStatusHTML}
-    <div class="roster-toggle" data-toggle="${match.id}">
+    <div class="attendance-bar" aria-hidden="true"><i style="width:${getAllPlayers().length ? Math.round(c.yes/getAllPlayers().length*100) : 0}%"></i></div>
+    <button type="button" class="roster-toggle" data-toggle="${match.id}" aria-expanded="false" aria-controls="roster-${match.id}">
       <span>Zobrazit soupisku a účast celého týmu</span>
-      <span class="chevron">⌄</span>
-    </div>
+      <span class="chevron" aria-hidden="true">⌄</span>
+    </button>
     <div class="roster">
       <div class="roster-inner" id="roster-${match.id}"></div>
     </div>
@@ -622,7 +688,8 @@ function renderMatchCard(match){
 
   card.querySelectorAll('[data-toggle]').forEach(el=>{
     el.addEventListener('click', ()=>{
-      card.classList.toggle('open');
+      const open = card.classList.toggle('open');
+      card.querySelectorAll('.roster-toggle').forEach(b=>b.setAttribute('aria-expanded', open ? 'true' : 'false'));
     });
   });
 
@@ -674,7 +741,7 @@ function renderMatchCard(match){
       <div class="player-row-main">
         <div class="player-name ${isMe ? 'me' : ''}">
           ${p.num ? `<span class="num">${p.num}</span>` : ''}
-          ${p.name}
+          ${escapeHTML(p.name)}
           ${isMe ? '<span class="me-tag">Ty</span>' : ''}
         </div>
         <span class="status-pill ${status || 'none'}">${statusLabel(status)}</span>
@@ -695,7 +762,25 @@ function renderMatchCard(match){
 }
 
 function renderAll(){
+  const openIds = new Set([...document.querySelectorAll('.card.open')].map(c=>c.id));
+  const now = new Date();
+  let nextId = null, nextTime = Infinity;
+  MATCHES.forEach(m=>{
+    const parts = m.date.split('.').map(s=>parseInt(s,10));
+    const tparts = (m.time||'0:0').split(':').map(s=>parseInt(s,10));
+    const dt = new Date(parts[2], parts[1]-1, parts[0], tparts[0]||0, tparts[1]||0);
+    if(dt >= now && dt.getTime() < nextTime){ nextTime = dt.getTime(); nextId = m.id; }
+  });
   MATCHES.forEach(m => renderMatchCard(m));
+  openIds.forEach(id=>{
+    const c = document.getElementById(id);
+    if(c){ c.classList.add('open'); c.querySelectorAll('.roster-toggle').forEach(b=>b.setAttribute('aria-expanded','true')); }
+  });
+  if(nextId){
+    const c = document.getElementById('card-'+nextId);
+    if(c) c.classList.add('next-match');
+  }
+  if(window.__applyMatchFilter) window.__applyMatchFilter();
 }
 
 async function init(){
@@ -706,19 +791,66 @@ async function init(){
   renderAll();
   if(syncTimer) clearInterval(syncTimer);
   syncTimer = setInterval(async ()=>{
+    if(document.activeElement && document.activeElement.classList.contains('my-note-input')) return;
     await fetchRemoteState();
     populateWhoSelect();
     renderAll();
   }, POLL_INTERVAL_MS);
 }
 
-document.getElementById('refresh-btn').addEventListener('click', async ()=>{
-  await fetchRemoteState();
-  populateWhoSelect();
-  renderAll();
+document.getElementById('refresh-btn').addEventListener('click', async (e)=>{
+  const btn = e.currentTarget;
+  btn.disabled = true; btn.setAttribute('aria-busy','true');
+  try{
+    await fetchRemoteState();
+    populateWhoSelect();
+    renderAll();
+  } finally {
+    btn.disabled = false; btn.removeAttribute('aria-busy');
+  }
 });
 
 init();
+</script>
+
+<script>
+/* UI vylepšení: téma, hledání, kopírování odkazu, klávesnice.
+   Nic z toho nemění uložená data ani tvar sdíleného stavu. */
+(function(){
+  var THEME_KEY='hlubocky-dochazka:ui-theme';
+  var root=document.documentElement;
+  function applyTheme(t){ if(t==='dark'){root.setAttribute('data-theme','dark');}else{root.removeAttribute('data-theme');}
+    var b=document.getElementById('theme-btn'); if(b){b.setAttribute('aria-pressed', t==='dark'?'true':'false'); b.textContent=t==='dark'?'\u2600':'\u263E';} }
+  var saved=null; try{saved=localStorage.getItem(THEME_KEY);}catch(e){}
+  applyTheme(saved==='dark'?'dark':'light');
+  var themeBtn=document.getElementById('theme-btn');
+  if(themeBtn) themeBtn.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    applyTheme(next); try{localStorage.setItem(THEME_KEY,next);}catch(e){}
+  });
+  var copyBtn=document.getElementById('copy-link-btn');
+  if(copyBtn) copyBtn.addEventListener('click',function(){
+    var done=function(){var o=copyBtn.textContent;copyBtn.textContent='Odkaz zkopírován';setTimeout(function(){copyBtn.textContent=o;},2000);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(location.href).then(done).catch(function(){});}
+  });
+  var search=document.getElementById('match-search');
+  var empty=document.getElementById('search-empty');
+  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  window.__applyMatchFilter=function(){
+    if(!search) return;
+    var q=norm(search.value.trim()); var visible=0;
+    document.querySelectorAll('#matches .card').forEach(function(card){
+      var show=!q||norm(card.textContent).indexOf(q)>-1;
+      card.style.display=show?'':'none'; if(show)visible++;
+    });
+    if(empty) empty.style.display=(q&&visible===0)?'':'none';
+  };
+  if(search) search.addEventListener('input',window.__applyMatchFilter);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ var f=document.getElementById('add-player-form');
+      if(f&&f.style.display!=='none'){f.style.display='none';var b=document.getElementById('add-player-btn');if(b){b.setAttribute('aria-expanded','false');b.focus();}} }
+  });
+})();
 </script>
 </body>
 </html>
