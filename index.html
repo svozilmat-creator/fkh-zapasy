@@ -229,6 +229,99 @@
     .teams{ font-size:19px; }
     .status-btn{ padding:8px 11px; font-size:13px; }
   }
+
+  /* ===== Design polish (jen vizuální vrstva, bez změny obsahu) ===== */
+  :root{ --line:#E9E2E2; --paper:#FBF8F7; --grey:#5F5A5A; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    line-height:1.5;
+    background:
+      radial-gradient(900px 420px at 50% -180px, rgba(200,16,46,.07), transparent 65%),
+      linear-gradient(180deg,#FFFDFC 0%, #FAF6F4 100%);
+  }
+  ::selection{ background:var(--red); color:#fff; }
+  header.banner{
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,.045) 0 14px, transparent 14px 30px),
+      linear-gradient(135deg,#D81A38 0%, var(--red) 45%, var(--red-dark) 100%);
+    padding:38px 20px 32px;
+    box-shadow:0 10px 30px rgba(142,12,34,.22);
+  }
+  h1.display{ letter-spacing:.015em; text-shadow:0 2px 14px rgba(0,0,0,.18); }
+  .banner-sub{ font-weight:500; letter-spacing:.01em; }
+  .who-bar{ padding-top:22px; }
+  .who-card,.add-player-form{
+    background:rgba(255,255,255,.92);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:0 6px 22px rgba(26,26,26,.06);
+  }
+  select#whoami,.add-player-form input,.my-note-row input,.own-note-input{
+    border-width:1.5px; border-radius:10px;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  select#whoami{ min-height:46px; }
+  select#whoami:focus,.add-player-form input:focus,.my-note-row input:focus,.own-note-input:focus{
+    outline:none; border-color:var(--red);
+    box-shadow:0 0 0 3px rgba(200,16,46,.16);
+  }
+  #refresh-btn{ border-radius:10px !important; transition:transform .15s ease, border-color .15s ease, color .15s ease; }
+  #refresh-btn:hover{ border-color:var(--red) !important; color:var(--red); transform:rotate(40deg); }
+  .add-player-btn{ min-height:40px; padding:9px 20px; transition:background .15s ease, transform .15s ease, box-shadow .15s ease; }
+  .add-player-btn:hover{ transform:translateY(-1px); box-shadow:0 6px 16px rgba(200,16,46,.16); }
+  main{ margin-top:26px; }
+  .card{
+    border:1px solid var(--line);
+    border-radius:18px;
+    margin-bottom:18px;
+    box-shadow:0 4px 18px rgba(26,26,26,.05);
+    transition:box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+  }
+  .card:hover{ box-shadow:0 12px 32px rgba(26,26,26,.09); border-color:#E3D4D6; }
+  .card-top{ padding:18px; }
+  .kolo-badge{
+    background:linear-gradient(145deg,#D81A38,var(--red-dark));
+    box-shadow:0 6px 16px rgba(200,16,46,.30), inset 0 0 0 3px rgba(255,255,255,.22);
+  }
+  .teams{ letter-spacing:.005em; }
+  .badge{ padding:4px 11px; }
+  .counts{ gap:8px; }
+  .counts>span{
+    background:var(--paper); border:1px solid var(--line);
+    border-radius:999px; padding:2px 11px;
+  }
+  .status-btn{
+    min-height:44px; border-width:1.5px; border-radius:11px;
+    transition:background .15s ease, border-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
+  }
+  .status-btn:hover{ border-color:#C9BFC0; transform:translateY(-1px); }
+  .status-btn.active{ box-shadow:0 6px 16px rgba(200,16,46,.28); }
+  .status-btn.no.active{ box-shadow:0 6px 16px rgba(26,26,26,.25); }
+  .add-player-btn:focus-visible,#refresh-btn:focus-visible,button:focus-visible{
+    outline:2px solid var(--red); outline-offset:2px;
+  }
+  .roster-toggle{ border-top:1px solid var(--line); padding:14px 18px; transition:background .15s ease, color .15s ease; }
+  .roster-toggle:hover{ background:var(--paper); }
+  .player-row{ border-radius:10px; transition:background .12s ease; }
+  .player-row:hover{ background:rgba(200,16,46,.035); }
+  .player-name .num{ border-radius:7px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18); }
+  .status-pill{ padding:6px 13px; }
+  .foot{ line-height:1.6; padding:0 20px; }
+  @media (max-width:560px){
+    header.banner{ padding:30px 18px 26px; }
+    .who-bar,main{ padding-left:14px; padding-right:14px; }
+    .who-card{ padding:14px; }
+    select#whoami{ min-width:0; }
+    .card-top{ gap:12px; padding:15px; }
+    .status-group{ width:100%; }
+    .status-group .status-btn{ flex:1 1 auto; }
+    .add-player-form input#new-player-num{ width:100%; }
+    .add-player-form-actions{ width:100%; }
+    .add-player-form-actions .status-btn{ flex:1; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{ transition:none !important; }
+  }
 </style>
 </head>
 <body>
