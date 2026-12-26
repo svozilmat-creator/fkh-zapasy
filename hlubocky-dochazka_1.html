@@ -300,6 +300,64 @@
   html[data-theme="dark"] .badge{ color:#FF8FA3; }
   html[data-theme="dark"] .player-name .num{ background:#F2ECEC; color:#171315; }
   @media (max-width:560px){ .toolbar{ padding-left:14px; padding-right:14px; } .copy-btn{ flex:1 1 auto; } }
+
+  /* ===== Audit přístupnosti a pohybu 2026-12-26 (bez změny obsahu a dat) ===== */
+  .banner-sub{ opacity:1; }
+  .teams{ margin:0; }
+  .player-name .me-tag{ font-size:12px; }
+  input::placeholder{ color:#6B6565; opacity:1; }
+  select#whoami,.add-player-form input,.my-note-row input,.own-note-input,.search-wrap input{ border-color:#C9BFC0; }
+  select#whoami:focus,.add-player-form input:focus,.my-note-row input:focus,.own-note-input:focus,.search-wrap input:focus{
+    outline:3px solid var(--red); outline-offset:1px; box-shadow:0 0 0 4px rgba(200,16,46,.18);
+  }
+  /* Zavřená soupiska není v tabulátoru ani ve čtečce */
+  .roster{ visibility:hidden; transition:max-height .28s cubic-bezier(.22,.8,.3,1), visibility 0s linear .28s; }
+  .card.open .roster{ visibility:visible; transition:max-height .28s cubic-bezier(.22,.8,.3,1), visibility 0s; }
+  /* Pohyb: potvrzení stisku, rotace jen při načítání, jemný nástup formuláře, přechod tématu */
+  .status-btn:active,.add-player-btn:active,.copy-btn:active{ transform:translateY(0) scale(.97); }
+  .theme-btn{ transition:background .15s ease, transform .15s ease; }
+  .theme-btn:active{ transform:scale(.94); }
+  #refresh-btn:hover{ transform:none; }
+  #refresh-btn[aria-busy="true"] .spin-icon{ display:inline-block; animation:fkh-spin .9s linear infinite; }
+  @keyframes fkh-spin{ to{ transform:rotate(360deg); } }
+  @keyframes form-in{ from{ opacity:0; transform:translateY(-6px); } }
+  .add-player-form.opening{ animation:form-in .22s cubic-bezier(.22,.8,.3,1) both; }
+  html.theme-anim body,html.theme-anim .card,html.theme-anim .who-card,html.theme-anim .add-player-form,
+  html.theme-anim select#whoami,html.theme-anim input,html.theme-anim .status-btn,html.theme-anim .copy-btn{
+    transition:background-color .25s ease, color .25s ease, border-color .25s ease;
+  }
+  .chevron-btn{ background:none; border:none; min-width:44px; min-height:44px; display:grid; place-items:center; cursor:pointer; color:var(--grey); font-size:24px; flex-shrink:0; border-radius:10px; }
+  .chevron-btn:hover{ color:var(--ink); }
+  .chevron-btn .chevron{ transition:transform .2s ease; }
+  .card.open .chevron-btn .chevron{ transform:rotate(180deg); }
+  .status-btn.sun.active{ background:var(--red-tint); color:var(--red-dark); border-color:var(--red); box-shadow:0 6px 16px rgba(200,16,46,.18); }
+  /* Viditelné popisky a inline chyba formuláře */
+  .add-player-form .field{ display:flex; flex-direction:column; gap:6px; }
+  .add-player-form .field-name{ flex:1; min-width:180px; }
+  .add-player-form .field-num{ width:150px; }
+  .add-player-form .field label{ font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:13px; letter-spacing:.04em; font-weight:600; color:var(--grey); }
+  .add-player-form .field input{ width:100%; }
+  .form-error{ flex:1 1 100%; color:var(--red-dark); background:var(--red-tint); border:1.5px solid var(--red); border-radius:10px; padding:10px 14px; font-size:15px; font-weight:600; }
+  .add-player-form input[aria-invalid="true"]{ border-color:var(--red); box-shadow:0 0 0 3px rgba(200,16,46,.18); }
+  @media (max-width:560px){ .add-player-form .field-num{ width:100%; } }
+  /* Tmavé téma: kontrasty, které v něm padaly */
+  html[data-theme="dark"] input::placeholder{ color:#B8AFAF; }
+  html[data-theme="dark"] :focus-visible{ outline-color:#FF8FA3; }
+  html[data-theme="dark"] .theme-btn:focus-visible{ outline-color:#fff; }
+  html[data-theme="dark"] select#whoami:focus,html[data-theme="dark"] .add-player-form input:focus,
+  html[data-theme="dark"] .my-note-row input:focus,html[data-theme="dark"] .own-note-input:focus,
+  html[data-theme="dark"] .search-wrap input:focus{ outline-color:#FF8FA3; box-shadow:0 0 0 4px rgba(255,143,163,.22); }
+  html[data-theme="dark"] select#whoami,html[data-theme="dark"] .add-player-form input,
+  html[data-theme="dark"] .my-note-row input,html[data-theme="dark"] .own-note-input,
+  html[data-theme="dark"] .search-wrap input,html[data-theme="dark"] .copy-btn{ border-color:#6B5E62; }
+  html[data-theme="dark"] .status-pill.sun{ color:#FF8FA3; }
+  html[data-theme="dark"] .status-btn.sun.active{ background:#3D1620; color:#FF8FA3; border-color:#FF8FA3; }
+  html[data-theme="dark"] .copy-btn:hover{ color:#FF8FA3; border-color:#FF8FA3; }
+  html[data-theme="dark"] #sync-status.sync-error{ color:#FF8FA3 !important; }
+  html[data-theme="dark"] .form-error{ color:#FF8FA3; }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{ transition:none !important; animation:none !important; }
+  }
 </style>
 </head>
 <body>
@@ -328,11 +386,12 @@
     <label class="sr-only" for="match-search">Hledat zápas</label>
     <input type="search" id="match-search" placeholder="Hledat zápas (soupeř, datum)…" autocomplete="off">
   </div>
-  <button type="button" id="copy-link-btn" class="copy-btn">Kopírovat odkaz</button>
+  <div class="sr-only" role="status" id="search-status"></div>
+  <button type="button" id="copy-link-btn" class="copy-btn" aria-live="polite">Kopírovat odkaz</button>
 </div>
 
 <main id="matches" tabindex="-1"></main>
-<div class="toolbar"><div class="empty-state" id="search-empty" style="display:none; flex:1;">Žádný zápas neodpovídá hledání.</div></div>
+<div class="toolbar"><div class="empty-state" id="search-empty" role="status" style="display:none; flex:1;">Žádný zápas neodpovídá hledání.</div></div>
 
 <div class="foot">Vyber si svoje jméno nahoře a u každého zápasu klikni, zda dorazíš.</div>
 
@@ -412,6 +471,12 @@ function saveMatch(matchId){
   }
 }
 
+function escapeHTML(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
 function countStatus(matchId){
   const data = responsesCache[matchId] || {};
   let yes=0, no=0, sun=0;
@@ -421,6 +486,32 @@ function countStatus(matchId){
     else if(v.status==='sun') sun++;
   });
   return {yes,no,sun};
+}
+
+
+// Zachování fokusu při překreslení karet (poll, změna stavu)
+function captureCardFocus(){
+  const el=document.activeElement;
+  if(!el || !el.closest) return null;
+  const card=el.closest('.card'); if(!card) return null;
+  if(el.classList.contains('status-btn')) return {cardId:card.id, sel:'.status-btn[data-status="'+el.getAttribute('data-status')+'"]'+(el.getAttribute('data-player')?'[data-player="'+el.getAttribute('data-player')+'"]':'')};
+  if(el.classList.contains('roster-toggle')) return {cardId:card.id, sel:'.roster-toggle'};
+  if(el.classList.contains('chevron-btn')) return {cardId:card.id, sel:'.chevron-btn'};
+  if(el.classList.contains('my-note-input')) return {cardId:card.id, sel:'.my-note-input'};
+  return null;
+}
+function restoreCardFocus(state){
+  if(!state) return;
+  const card=document.getElementById(state.cardId); if(!card) return;
+  const el=card.querySelector(state.sel); if(el) el.focus();
+}
+function markNextMatch(nextId){
+  if(!nextId) return;
+  const c=document.getElementById('card-'+nextId);
+  if(c){ c.classList.add('next-match');
+    const t=c.querySelector('.teams');
+    if(t && !t.querySelector('.sr-only')){ const sp=document.createElement('span'); sp.className='sr-only'; sp.textContent=' (nejbližší zápas)'; t.appendChild(sp); }
+  }
 }
 
 function renderMatchCard(match){
@@ -433,14 +524,14 @@ function renderMatchCard(match){
   card.id = 'card-'+match.id;
 
   card.innerHTML = `
-    <div class="card-top" data-toggle="${match.id}" role="button" tabindex="0" aria-expanded="false" aria-controls="roster-${match.id}" aria-label="${match.home} – ${match.away}, ${match.day} ${match.date} ${match.time}">
-      <div class="kolo-badge">${match.kolo}</div>
+    <div class="card-top" data-toggle="${match.id}">
+      <div class="kolo-badge"><span class="sr-only">Kolo </span>${match.kolo}</div>
       <div class="match-info">
-        <div class="teams">
+        <h2 class="teams">
           <span class="${usHome ? 'us' : ''}">${match.home}</span>
           <span class="vs">–</span>
           <span class="${!usHome ? 'us' : ''}">${match.away}</span>
-        </div>
+        </h2>
         <div class="meta-row">
           <span class="badge">${usHome ? 'Doma' : 'Venku'}</span>
           <span class="date-text">${match.day} ${match.date} · ${match.time}</span>
@@ -451,7 +542,7 @@ function renderMatchCard(match){
           ${canProposeSunday ? `<span><b style="color:var(--red)">${c.sun}</b> preferuje neděli</span>` : ''}
         </div>
       </div>
-      <div class="chevron">⌄</div>
+      <button type="button" class="chevron-btn" aria-expanded="false" aria-controls="roster-${match.id}" aria-label="Zobrazit soupisku a účast celého týmu: ${match.home} – ${match.away}"><span class="chevron" aria-hidden="true">⌄</span></button>
     </div>
     <div class="roster">
       <div class="legend">
@@ -464,14 +555,13 @@ function renderMatchCard(match){
   `;
 
   const topEl = card.querySelector('.card-top');
+  const chevBtn = card.querySelector('.chevron-btn');
   const toggleCard = ()=>{
     const open = card.classList.toggle('open');
-    topEl.setAttribute('aria-expanded', open ? 'true' : 'false');
+    chevBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   };
   topEl.addEventListener('click', toggleCard);
-  topEl.addEventListener('keydown', (e)=>{
-    if(e.key==='Enter' || e.key===' '){ e.preventDefault(); toggleCard(); }
-  });
+  chevBtn.addEventListener('click', (e)=>{ e.stopPropagation(); toggleCard(); });
 
   const rosterInner = card.querySelector('#roster-'+match.id);
   PLAYERS.forEach(p=>{
@@ -486,15 +576,16 @@ function renderMatchCard(match){
         ${isMe ? '<span class="me-tag">Ty</span>' : ''}
       </div>
       <div class="status-group">
-        <button type="button" class="status-btn yes ${data.status==='yes' ? 'active':''}" data-status="yes" aria-pressed="${data.status==='yes'}">Přijdu</button>
-        <button type="button" class="status-btn no ${data.status==='no' ? 'active':''}" data-status="no" aria-pressed="${data.status==='no'}">Nepůjdu</button>
-        ${canProposeSunday ? `<button type="button" class="status-btn sun ${data.status==='sun' ? 'active':''}" data-status="sun" aria-pressed="${data.status==='sun'}">Neděle</button>` : ''}
+        <button type="button" class="status-btn yes ${data.status==='yes' ? 'active':''}" data-status="yes" data-player="${escapeHTML(p.name)}" aria-pressed="${data.status==='yes'}" aria-label="Přijdu: ${escapeHTML(p.name)}">Přijdu</button>
+        <button type="button" class="status-btn no ${data.status==='no' ? 'active':''}" data-status="no" data-player="${escapeHTML(p.name)}" aria-pressed="${data.status==='no'}" aria-label="Nepůjdu: ${escapeHTML(p.name)}">Nepůjdu</button>
+        ${canProposeSunday ? `<button type="button" class="status-btn sun ${data.status==='sun' ? 'active':''}" data-status="sun" data-player="${escapeHTML(p.name)}" aria-pressed="${data.status==='sun'}" aria-label="Neděle: ${escapeHTML(p.name)}">Neděle</button>` : ''}
       </div>
     `;
     row.querySelectorAll('.status-btn').forEach(btn=>{
       btn.addEventListener('click', ()=>{
         if(!whoAmI){
           alert('Nejdřív si prosím vyber svoje jméno nahoře.');
+          whoSel.focus();
           return;
         }
         if(p.name !== whoAmI){
@@ -508,10 +599,14 @@ function renderMatchCard(match){
         responsesCache[match.id][p.name] = {status};
         saveMatch(match.id);
         const wasOpen = card.classList.contains('open');
+        const focusState = captureCardFocus();
         renderMatchCard(match);
         if(wasOpen){
-          document.getElementById('card-'+match.id).classList.add('open');
+          const nc = document.getElementById('card-'+match.id);
+          nc.classList.add('open');
+          const cb = nc.querySelector('.chevron-btn'); if(cb) cb.setAttribute('aria-expanded','true');
         }
+        restoreCardFocus(focusState);
       });
     });
     rosterInner.appendChild(row);
@@ -538,12 +633,9 @@ function renderAll(){
   MATCHES.forEach(m => renderMatchCard(m));
   openIds.forEach(id=>{
     const c = document.getElementById(id);
-    if(c){ c.classList.add('open'); const top=c.querySelector('.card-top'); if(top) top.setAttribute('aria-expanded','true'); }
+    if(c){ c.classList.add('open'); const cb=c.querySelector('.chevron-btn'); if(cb) cb.setAttribute('aria-expanded','true'); }
   });
-  if(nextId){
-    const c = document.getElementById('card-'+nextId);
-    if(c) c.classList.add('next-match');
-  }
+  markNextMatch(nextId);
   if(window.__applyMatchFilter) window.__applyMatchFilter();
 }
 
@@ -567,7 +659,7 @@ init();
   applyTheme(saved==='dark'?'dark':'light');
   var themeBtn=document.getElementById('theme-btn');
   if(themeBtn) themeBtn.addEventListener('click',function(){
-    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.classList.add('theme-anim'); var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
     applyTheme(next); try{localStorage.setItem(THEME_KEY,next);}catch(e){}
   });
   var copyBtn=document.getElementById('copy-link-btn');
@@ -586,6 +678,8 @@ init();
       card.style.display=show?'':'none'; if(show)visible++;
     });
     if(empty) empty.style.display=(q&&visible===0)?'':'none';
+    var ss=document.getElementById('search-status');
+    if(ss) ss.textContent=q?('Zobrazeno zápasů: '+visible):'';
   };
   if(search) search.addEventListener('input',window.__applyMatchFilter);
   document.addEventListener('keydown',function(e){
